@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOUTI Pakidame Luc | Portfolio d'Étudiant IAI-Togo</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Portfolio de DOUTI Pakidame Luc, étudiant en 2ème année de Licence en Informatique à l'IAI-Togo (Institut Africain d'Informatique). Découvrez mes projets, mes compétences et mon parcours.">
+    <meta name="keywords"
+        content="DOUTI Pakidame Luc, IAI-Togo, Institut Africain d'Informatique, Lomé, Togo, Développeur Web, Java, MySQL, Portfolio Informatique, Étudiant Informatique Togo">
+    <meta name="author" content="DOUTI Pakidame Luc">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DOUTI Pakidame Luc | Portfolio d'Étudiant IAI-Togo">
+    <meta property="og:description"
+        content="Découvrez mes compétences, mon parcours à l'IAI-Togo et mes réalisations techniques en développement logiciel, bases de données et web.">
+    <!-- <meta property="og:image" content="https://votre-site.com/assets/og-image.png"> -->
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="main-header">
+        <div class="container nav-container">
+            <a href="#hero" class="logo" id="logo-link" aria-label="Accueil Luc.dev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" style="margin-right: -4px;">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                Luc.dev
+            </a>
+
+            <nav id="navbar" aria-label="Navigation principale">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#hero" class="nav-link active">Accueil</a></li>
+                    <li><a href="#about" class="nav-link">À Propos</a></li>
+                    <li><a href="#skills" class="nav-link">Compétences</a></li>
+                    <li><a href="#projects" class="nav-link">Projets</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li>
+                        <!-- Dark/Light Theme Switcher -->
+                        <button id="theme-toggle" class="theme-toggle" aria-label="Changer le thème de couleur">
+                            <!-- Sun Icon (for Dark Theme transition) -->
+                            <svg class="sun-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                            <!-- Moon Icon (for Light Theme transition) -->
+                            <svg class="moon-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu de navigation mobile"
+                aria-expanded="false" aria-controls="nav-menu">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <!-- Animated Particle Background -->
+            <canvas id="particle-canvas" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-content reveal-left">
+                    <span class="hero-tagline">Licence 2 • IAI-Togo</span>
+                    <h1 class="hero-title">DOUTI Pakidame Luc</h1>
+                    <div class="hero-subtitle" aria-live="polite">
+                        <span>Je suis</span>
+                        <span id="typing-text" class="typing-text"></span>
+                    </div>
+                    <p class="hero-desc">
+                        Étudiant passionné d'informatique à l'<strong>Institut Africain d'Informatique
+                            (IAI-Togo)</strong> à Lomé. Spécialisé dans la conception de solutions logicielles robustes,
+                        la modélisation de bases de données et le développement d'interfaces web dynamiques et
+                        accessibles.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary" id="btn-hero-contact">Me Contacter</a>
+                        <a href="#projects" class="btn btn-secondary" id="btn-hero-projects">Voir Mes Projets</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal-right">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-border"></div>
+                        <div class="avatar-container" id="avatar-container"
+                            aria-label="Photo de profil de Luc">
+                            <img src="images/hero.jpeg" alt="DOUTI Pakidame Luc">
+                        </div>
+                        <div class="badge-iai" aria-label="Étudiant IAI-Togo">
+                            <span></span> IAI-Togo
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-glow-1"></div>
+            <div class="bg-glow-2"></div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">À Propos de Moi</h2>
+
+                <div class="about-grid">
+                    <div class="about-text reveal-left">
+                        <p class="about-highlight">
+                            Actuellement en deuxième année de Licence Professionnelle en Informatique à l'Institut
+                            Africain d'Informatique (IAI-Togo), je façonne mon avenir dans l'écosystème numérique.
+                        </p>
+                        <p>
+                            Ma passion pour l'informatique a commencé par la curiosité de comprendre le fonctionnement
+                            des systèmes complexes. À l'IAI-Togo, j'ai acquis une solide méthodologie de travail,
+                            apprenant non seulement à coder, mais à modéliser, structurer et sécuriser des applications
+                            informatiques performantes.
+                        </p>
+                        <p>
+                            Rigoureux et curieux, je m'intéresse de près au développement backend avec Java et PHP, à
+                            l'analyse et à la conception de bases de données relationnelles, ainsi qu'aux technologies
+                            modernes du web. Mon objectif est d'apporter des solutions logicielles concrètes, durables
+                            et adaptées aux réalités du marché africain.
+                        </p>
+                        <div style="margin-top: 1rem;">
+                            <a href="#contact" class="btn btn-primary" id="btn-about-contact">Engager une discussion</a>
+                        </div>
+                    </div>
+
+                    <div class="timeline reveal-right">
+                        <h3 style="margin-bottom: 2rem; font-family: var(--font-heading);">Mon Parcours Académique</h3>
+
+                        <!-- Timeline Item 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2025 - 2026 (En cours)</div>
+                                <h4 class="timeline-title">Licence 2 en Informatique</h4>
+                                <p class="timeline-desc">
+                                    Approfondissement des paradigmes avancés de l'informatique industrielle et de
+                                    gestion à l'IAI-Togo.
+                                </p>
+                                <div class="timeline-tags">
+                                    <span class="timeline-tag">Java SE</span>
+                                    <span class="timeline-tag">C#</span>
+                                    <span class="timeline-tag">Web (PHP/JS)</span>
+                                    <span class="timeline-tag">Réseaux</span>
+                                    <span class="timeline-tag">UML</span>
+                                    <span class="timeline-tag">Merise</span>
+                                    <span class="timeline-tag">Flutter</span>
+                                    <span class="timeline-tag">Python(django)</span>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2024 - 2025</div>
+                                <h4 class="timeline-title">Licence 1 en Informatique</h4>
+                                <p class="timeline-desc">
+                                    Acquisition des bases fondamentales du génie logiciel et de la logique informatique
+                                    à l'IAI-Togo.
+                                </p>
+                                <div class="timeline-tags">
+                                    <span class="timeline-tag">Algorithmique</span>
+                                    <span class="timeline-tag">Langage C</span>
+                                    <span class="timeline-tag">SQL (MySQL)</span>
+                                    <span class="timeline-tag">Architecture</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="section-title">Mes Compétences</h2>
+
+                <div class="skills-grid">
+
+                    <!-- Category 1 -->
+                    <div class="skill-category glass-card reveal">
+                        <div class="skill-category-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            <h3>Développement & Langages</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Java (POO / Swing)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Langage C / C++</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="75"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>HTML5 / CSS3 / JavaScript</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>PHP (Backend)</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="70"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="skill-category glass-card reveal" style="transition-delay: 0.1s;">
+                        <div class="skill-category-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                            </svg>
+                            <h3>Conception & Données</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>SQL / MySQL / PostgreSQL</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Modélisation Merise / MCD / MLD</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Modélisation UML (Cas d'usages, Classes)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Algorithmique & Structures de Données</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="85"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="skill-category glass-card reveal" style="transition-delay: 0.2s;">
+                        <div class="skill-category-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line>
+                                <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line>
+                                <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"></line>
+                                <line x1="4.93" y1="19.07" x2="9.17" y2="14.83"></line>
+                            </svg>
+                            <h3>Outils & Systèmes</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Gestion de versions (Git / GitHub)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Administration Système (Linux Bash)</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="70"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>IDE & Outils (VS Code, Netbeans)</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span>Réseaux (Protocoles, Adressage IP)</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-bar-bg">
+                                    <div class="skill-bar-fill" data-skill="75"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title">Mes Réalisations</h2>
+
+                <!-- Filters -->
+                <div class="projects-filters reveal" aria-label="Filtrer les projets">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">Tout</button>
+                    <button class="filter-btn" data-filter="web" aria-pressed="false">Projets Web</button>
+                    <button class="filter-btn" data-filter="mobile" aria-pressed="false">Logiciels / Java</button>
+                </div>
+
+                <!-- Grid -->
+                <div class="projects-grid">
+
+                    <!-- Project 1 (Gestion Hospitalier) -->
+                    <article class="project-card glass-card web reveal">
+                        <div class="project-visual">
+                            <img src="images/hospital/Capture d’écran du 2026-05-25 19-26-07.png" alt="Gestion Hospitalier - Aperçu">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Développement Web / Django</span>
+                            <h3 class="project-title">Gestion Hospitalier</h3>
+                            <p class="project-desc">
+                                Plateforme de gestion hospitalière complète développée avec Django. Permet la gestion des
+                                patients, des rendez-vous médicaux, des dossiers de santé et de la facturation.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">Python</span>
+                                <span class="project-tag">Django</span>
+                                <span class="project-tag">PostgreSQL</span>
+                                <span class="project-tag">Bootstrap</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="Voir le projet de gestion hospitalier sur GitHub">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                        </path>
+                                    </svg>
+                                    GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 (Gestion de Restauration) -->
+                    <article class="project-card glass-card mobile reveal" style="transition-delay: 0.1s;">
+                        <div class="project-visual">
+                            <div class="project-image-slider">
+                                <div class="slider-track">
+                                    <img src="images/gestion-restauration/1.png" alt="Gestion de Restauration - Capture 1">
+                                    <img src="images/gestion-restauration/2.png" alt="Gestion de Restauration - Capture 2">
+                                    <img src="images/gestion-restauration/3.png" alt="Gestion de Restauration - Capture 3">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Logiciel / Java</span>
+                            <h3 class="project-title">Gestion de Restauration</h3>
+                            <p class="project-desc">
+                                Système complet de gestion pour établissements de restauration. Gère les menus, les
+                                commandes clients, les stocks d'ingrédients et fournit des rapports de ventes détaillés.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">Java Swing</span>
+                                <span class="project-tag">MySQL</span>
+                                <span class="project-tag">JDBC</span>
+                                <span class="project-tag">JasperReports</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/LUCPride/Me_Pride" class="project-link"
+                                    aria-label="Voir le projet de gestion de restauration sur GitHub">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                        </path>
+                                    </svg>
+                                    GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="section-title">Me Contacter</h2>
+
+                <div class="contact-grid">
+
+                    <!-- Contact Left (Info) -->
+                    <div class="contact-info reveal-left">
+                        <h3 style="font-family: var(--font-heading);">Discutons de votre projet</h3>
+                        <p class="contact-info-desc">
+                            Vous souhaitez en savoir plus sur mon profil, me proposer un stage de Licence, ou collaborer
+                            sur un projet informatique ? Laissez-moi un message via le formulaire ou contactez-moi
+                            directement.
+                        </p>
+
+                        <div class="contact-channels">
+                            <!-- Email -->
+                            <div class="contact-channel">
+                                <div class="contact-channel-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                        </path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="contact-channel-details">
+                                    <h4>E-mail</h4>
+                                    <p><a href="mailto:doutiluc0@gmail.com"
+                                            class="nav-link-inline">doutiluc0@gmail.com</a></p>
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="contact-channel">
+                                <div class="contact-channel-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="contact-channel-details">
+                                    <h4>Localisation</h4>
+                                    <p>Lomé, Togo (IAI-Togo)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Networks -->
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Lien vers mon profil LinkedIn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                    </path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-link"
+                                aria-label="Lien vers mon profil GitHub">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Right (Form) -->
+                    <div class="reveal-right">
+                        <form id="contact-form" action="mailto:doutiluc0@gmail.com" method="GET"
+                            class="contact-form glass-card" novalidate aria-label="Formulaire de contact">
+                            <!-- Nom -->
+                            <div class="form-group">
+                                <label for="name">Votre Nom Complet</label>
+                                <input type="text" id="name" name="name" class="form-control"
+                                    placeholder="Ex: Koffi Mensah" required aria-required="true"
+                                    aria-errormessage="name-error">
+                                <span id="name-error" class="error-msg" role="alert">
+                                    Veuillez inscrire votre nom complet pour que je puisse vous répondre.
+                                </span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email">Votre Adresse Email</label>
+                                <input type="email" id="email" name="email" class="form-control"
+                                    placeholder="Ex: name@example.com" required aria-required="true"
+                                    aria-errormessage="email-error">
+                                <span id="email-error" class="error-msg" role="alert">
+                                    Veuillez saisir une adresse email valide (ex: exemple@domaine.com).
+                                </span>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="form-group">
+                                <label for="message">Votre Message</label>
+                                <textarea id="message" name="message" class="form-control"
+                                    placeholder="Décrivez votre projet ou votre demande..." required
+                                    aria-required="true" aria-errormessage="message-error"></textarea>
+                                <span id="message-error" class="error-msg" role="alert">
+                                    Veuillez saisir un message contenant les détails de votre demande.
+                                </span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary" style="justify-content:center; width:100%;">
+                                Envoyer le Message
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    style="margin-left: 4px;">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scroll-top" class="scroll-top-btn" aria-label="Remonter en haut de la page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DOUTI Pakidame Luc. Tous droits réservés.</p>
+            <p class="footer-credits">Conçu avec passion à Lomé, <span>Togo</span>. Étudiant en Licence 2 à l'IAI-Togo.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script Connection -->
+    <script src="script.js"></script>
+</body>
+
+</html>
